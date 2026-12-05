@@ -1,15 +1,28 @@
 /**
  * Vercel serverless function: POST /api/book
- * Validates a booking request and stores it in Supabase (table: public.bookings).
+ * Validates a booking request and stores it in MongoDB Atlas (collection: bookings).
  *
  * Required environment variables (set in Vercel > Project > Settings > Environment Variables):
- *   SUPABASE_URL                e.g. https://abcdxyz.supabase.co
- *   SUPABASE_SERVICE_ROLE_KEY   secret key; server-side ONLY, never put it in script.js
+ *   MONGODB_URI   full connection string, e.g. mongodb+srv://user:pass@cluster0.xxxx.mongodb.net/
+ *                 server-side ONLY, never put it in script.js or commit it
  * Optional:
- *   ALLOWED_ORIGIN              e.g. https://www.yourdomain.co.ke  (blocks other sites from posting)
- *
- * No npm packages needed: uses the built-in fetch of Node 18+.
+ *   MONGODB_DB    database name (default: "blimp")
+ *   ALLOWED_ORIGIN  e.g. https://www.yourdomain.co.ke  (blocks other sites from posting)
+ *   TURNSTILE_SECRET_KEY  Cloudflare Turnstile secret (enforces the widget when set)
  */
+
+const { MongoClient } = require('mongodb');
+
+// Reuse the connection across warm invocations of this function instance.
+let clientPromise = null;
+function getClient(uri) {
+  if (!clientPromise) {
+    const client = new MongoClient(uri);
+    clientPromise = client.connect().then(function () { return client; })
+      .catch(function (err) { clientPromise = null; throw err; });
+  }
+  return clientPromise;
+}
 
 const PHONE_RE = /^(?:\+?254|0)[17]\d{8}$/;
 const SERVICES = [
@@ -89,41 +102,30 @@ module.exports = async function handler(req, res) {
   }
   if (errors.length) { return send(res, 422, { ok: false, error: 'Invalid fields', fields: errors }); }
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) {
-    console.error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    console.error('Missing MONGODB_URI');
     return send(res, 500, { ok: false, error: 'Server not configured' });
   }
 
-  const row = {
+  const doc = {
     name: name,
     phone: phone,
     service: service,
     preferred_date: date || null,
     preferred_time: time || null,
     message: message || null,
-    channel: channel
+    channel: channel,
+    status: 'new',
+    created_at: new Date()
   };
 
   try {
-    const r = await fetch(url.replace(/\/+$/, '') + '/rest/v1/bookings', {
-      method: 'POST',
-      headers: {
-        apikey: key,
-        Authorization: 'Bearer ' + key,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal'
-      },
-      body: JSON.stringify(row)
-    });
-    if (!r.ok) {
-      console.error('Supabase insert failed', r.status, await r.text());
-      return send(res, 502, { ok: false, error: 'Could not save booking' });
-    }
+    const client = await getClient(uri);
+    await client.db(process.env.MONGODB_DB || 'blimp').collection('bookings').insertOne(doc);
     return send(res, 201, { ok: true });
   } catch (err) {
-    console.error('Supabase request error', err);
+    console.error('MongoDB insert error', err);
     return send(res, 502, { ok: false, error: 'Could not save booking' });
   }
 };

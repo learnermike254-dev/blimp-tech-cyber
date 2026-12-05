@@ -30,7 +30,7 @@
     // EDIT: opening hours (24h clock). days: 0 = Sunday ... 6 = Saturday.
     hours: { days: [1, 2, 3, 4, 5, 6], open: 8, close: 19, timeZone: 'Africa/Nairobi' },
 
-    // Bookings are also saved to Supabase through the Vercel function in api/book.js.
+    // Bookings are also saved to MongoDB through the Vercel function in api/book.js.
     // Set to '' to turn saving off. Saving is skipped automatically on file:// (no server).
     apiEndpoint: '/api/book',
 

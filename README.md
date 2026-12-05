@@ -1,43 +1,46 @@
 # Blimp Technologies website
 
-Static site (HTML/CSS/vanilla JS) on Vercel, with one serverless function that saves bookings to Supabase.
+Static site (HTML/CSS/vanilla JS) on Vercel, with one serverless function that saves bookings to MongoDB Atlas.
 
 ```
 index.html  styles.css  script.js     the website
-api/book.js                           POST /api/book -> inserts into Supabase
-supabase/schema.sql                   creates the bookings table
+api/book.js                           POST /api/book -> inserts into MongoDB
+package.json                          mongodb driver (server-side only)
 vercel.json                           security headers
-.env.example                          the two secrets Vercel needs
+.env.example                          the secrets Vercel needs
+prices.csv                            source file used to create the Google Sheet
 ```
 
-## 1. Set up Supabase (5 minutes)
-1. Create a project at supabase.com (pick a region close to Kenya, e.g. Europe/Frankfurt or Cape Town if offered).
-2. Dashboard > **SQL Editor** > New query > paste `supabase/schema.sql` > **Run**.
-3. Dashboard > **Project Settings > API**. Copy the **Project URL** and the **service_role** secret key.
+## 1. Set up MongoDB Atlas (5 minutes)
+1. Create a free account/cluster at mongodb.com/cloud (Atlas). Pick a region close to Kenya if offered.
+2. In the cluster: **Database Access** > add a database user (or use the one you have) with read/write permission.
+3. **Network Access** > add your IP temporarily for testing, and later `0.0.0.0/0` so Vercel's servers can reach it (Atlas warns this is broad; it is how serverless functions connect).
+4. **Connect** > **Drivers** > copy the connection string (`mongodb+srv://user:pass@cluster0.xxxx.mongodb.net/`).
+5. No collection setup needed: `/api/book` creates `bookings` automatically on the first insert (database name defaults to `blimp`, override with `MONGODB_DB`). Each document gets `status: "new"` and `created_at` — you can edit those later in **Browse Collections**.
 
 ## 2. Deploy to Vercel
 **Option A: Git (recommended)**
 1. Put this folder in a GitHub repo (do not commit any real `.env`).
 2. vercel.com > Add New > Project > import the repo. Framework preset: **Other**. No build command, no output directory.
-3. Before deploying, add the Environment Variables: `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Then Deploy.
+3. Before deploying, add the Environment Variables: `MONGODB_URI` (your connection string) and optionally `MONGODB_DB`. Then Deploy.
 
 **Option B: CLI**
 ```
 npm i -g vercel
 vercel            # first deploy, answer the prompts
-vercel env add SUPABASE_URL
-vercel env add SUPABASE_SERVICE_ROLE_KEY
+vercel env add MONGODB_URI
+vercel env add MONGODB_DB
 vercel --prod
 ```
 
 ## 3. Test
-Open your Vercel URL, submit the booking form, then check Supabase > **Table Editor > bookings**. A new row should appear. If it doesn't, Vercel > Project > Logs shows the error.
+Open your Vercel URL, submit the booking form, then check Atlas > **Browse Collections** > your database > `bookings`. A new document should appear. If it doesn't, Vercel > Project > Logs shows the error (usually a wrong `MONGODB_URI` or blocked network access).
 
 ## 4. After going live
 - Update `canonical`, `og:url` and JSON-LD `url` in `index.html` to your real domain, and optionally set `ALLOWED_ORIGIN`.
 - Add your domain in Vercel > Settings > Domains.
 - Turn on **Vercel Firewall rate limiting** for `/api/book` if you get spam.
-- The `status` column (new / contacted / done / cancelled) and `notes` are for you to manage in the Table Editor.
+- Each booking document has a `status` field (`new` by default; you can set `contacted`, `done`, `cancelled` in Atlas) — handy for tracking which requests you've reviewed.
 
 ## How the form behaves
 On submit the browser (1) opens WhatsApp or email with the prefilled message, and (2) quietly sends the same details to `/api/book`. If saving fails, the visitor is not affected because WhatsApp still opens. Opening `index.html` from your computer skips saving.
@@ -75,4 +78,4 @@ If the sheet can't be reached (offline, unpublished, `file://`), the prices hard
 `vercel.json` sets a Content-Security-Policy, HSTS and other headers. The CSP only allows scripts from your own site and Cloudflare Turnstile. If you later add another script (analytics, a chat widget), add its domain to `script-src` and `connect-src`.
 
 ## Privacy
-Bookings contain names and phone numbers, so keep the service-role key secret, keep RLS enabled, and delete old rows you no longer need. The form tells visitors their request is saved.
+Bookings contain names and phone numbers, so keep `MONGODB_URI` secret (it is a full-access credential), and delete old documents you no longer need in Atlas. The form tells visitors their request is saved.
