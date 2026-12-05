@@ -656,6 +656,17 @@
     initBooking();
     initPrices();
     initExtras();
+    initServiceWorker();
+  }
+
+  /* 10. OFFLINE FALLBACK ====================================================
+     Registers sw.js, which serves offline.html (maintenance page + dino game)
+     whenever the network or server can't be reached. No-op on file://. */
+  function initServiceWorker() {
+    if (!('serviceWorker' in navigator) || location.protocol.indexOf('http') !== 0) { return; }
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* offline support is best-effort */ });
+    });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();

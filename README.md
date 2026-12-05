@@ -74,6 +74,11 @@ Change it once, in `script.js` > `CONFIG.whatsappNumber` (international format, 
 
 If the sheet can't be reached (offline, unpublished, `file://`), the prices hardcoded in `index.html` are shown instead, so the site never breaks.
 
+## Offline / maintenance page
+`sw.js` is a small service worker registered by `script.js`. Once a visitor has loaded the site, the worker caches `offline.html` + `dino.js` + `styles.css`. If the network drops or the server returns an error, navigations show the maintenance page ("We'll be right back") with a playable dinosaur game, a "Check again" button, and call/WhatsApp links. `/api/*` and external requests (prices sheet, Turnstile) always go to the network. Bump `VERSION` in `sw.js` whenever `offline.html`/`dino.js`/`styles.css` change materially so clients pick up the new cache.
+
+Note: the worker only exists after a visitor's first successful load — it cannot help someone who has never reached the site (e.g. before the domain is live). For pre-launch, Vercel's own placeholder/error pages apply.
+
 ## Security headers
 `vercel.json` sets a Content-Security-Policy, HSTS and other headers. The CSP only allows scripts from your own site and Cloudflare Turnstile. If you later add another script (analytics, a chat widget), add its domain to `script-src` and `connect-src`.
 

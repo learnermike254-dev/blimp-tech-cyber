@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blimp Technologies | Back soon — under maintenance</title>
+  <meta name="description" content="Blimp Technologies is under maintenance. Please check back soon — in the meantime, why not play a quick game?" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%230b6bc2'/%3E%3Cellipse cx='22' cy='21' rx='16' ry='6.5' fill='%23fff'/%3E%3Cpath d='M36 18l6-4v5zM36 24l6 4v-5z' fill='%23fff'/%3E%3Crect x='19' y='29' width='8' height='5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Offline / maintenance page — self-contained extras on top of styles.css */
+    .offline-wrap { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-5) var(--gutter); text-align: center; }
+    .offline-logo { width: 88px; height: 88px; }
+    .offline-wrap h1 { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+    .offline-sub { max-width: 34rem; color: var(--muted); }
+    .offline-card { width: min(100%, 40rem); margin-top: var(--space-2); padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .offline-card h2 { font-size: 1.05rem; margin-bottom: var(--space-2); }
+    .dino-frame { position: relative; border-radius: var(--radius); overflow: hidden; background: linear-gradient(180deg, var(--navy-950), var(--navy-900)); }
+    .dino-frame canvas { display: block; width: 100%; height: auto; }
+    .dino-hint { margin-top: var(--space-2); font-size: var(--fs-small); color: var(--muted); }
+    .offline-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-top: var(--space-3); }
+    .offline-foot { margin-top: var(--space-4); font-size: var(--fs-small); color: var(--muted); }
+    .offline-foot a { color: var(--link); }
+  </style>
+</head>
+<body>
+  <main class="offline-wrap">
+    <svg class="offline-logo" viewBox="0 0 48 48" role="img" aria-label="Blimp Technologies logo">
+      <circle cx="24" cy="24" r="24" fill="#0b6bc2" />
+      <ellipse cx="22" cy="21" rx="16" ry="6.5" fill="#fff" />
+      <ellipse cx="22" cy="21" rx="14" ry="4.6" fill="none" stroke="#0b6bc2" stroke-width=".8" />
+      <path d="M36 18l6-4v5zM36 24l6 4v-5z" fill="#fff" />
+      <path d="M20 27l-.6 2M25 27l.6 2" stroke="#fff" stroke-width="1" fill="none" />
+      <rect x="18.5" y="29" width="9" height="5.5" rx=".8" fill="#fff" />
+      <rect x="20" y="30.6" width="2" height="2" fill="#0b6bc2" /><rect x="22.6" y="30.6" width="2" height="2" fill="#0b6bc2" /><rect x="25.2" y="30.6" width="1.4" height="2" fill="#0b6bc2" />
+    </svg>
+
+    <h1>We'll be right back</h1>
+    <p class="offline-sub">Blimp Technologies is offline for a quick upgrade. Our booking form and prices will be back shortly — thanks for your patience.</p>
+
+    <div class="offline-card">
+      <h2>While you wait — fancy a quick game?</h2>
+      <div class="dino-frame">
+        <canvas id="dino-game" width="640" height="180" role="img" aria-label="Dinosaur runner game. Press Space or tap to jump over the cacti."></canvas>
+      </div>
+      <p class="dino-hint">Press <kbd>Space</kbd> or tap to jump. Don't hit the cacti!</p>
+    </div>
+
+    <div class="offline-actions">
+      <button class="btn btn--primary" type="button" id="retry-btn">Check again</button>
+      <a class="btn btn--outline" href="tel:+254769282033">Call 0769 282 033</a>
+      <a class="btn btn--outline" href="https://wa.me/254769282033" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+
+    <p class="offline-foot">Open Mon&ndash;Sat, 8am&ndash;7pm &middot; Mihango, Utawala, Nairobi &middot; <a href="mailto:blimptechcyber@gmail.com">blimptechcyber@gmail.com</a></p>
+  </main>
+
+  <script src="dino.js" defer></script>
+</body>
+</html>
