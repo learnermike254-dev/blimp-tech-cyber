@@ -6,7 +6,7 @@
    Only registered on http(s); does nothing on file://. */
 'use strict';
 
-var VERSION = 'blimp-offline-v3';
+var VERSION = 'blimp-offline-v4';
 // Canonical URLs (no .html) — Vercel cleanUrls redirects /offline.html -> /offline,
 // and a redirect during precache can leave the fallback uncacheable.
 var PRECACHE = ['/offline', '/dino.js', '/styles.css'];
