@@ -643,7 +643,7 @@
         });
         var now = hour + min / 60;
         var isOpenDay = h.days.indexOf(day) !== -1;
-        function fmt(hr) { return (hr % 12 === 0 ? 12 : hr % 12) + (hr < 12 ? 'am' : 'pm'); }
+        function fmt(hr) { var h12 = hr % 12 === 0 ? 12 : hr % 12; return h12 + ':00 ' + (hr < 12 ? 'AM' : 'PM'); }
         var text;
         if (isOpenDay && now >= h.open && now < h.close) {
           text = 'Open now · closes ' + fmt(h.close) + ' · Walk-ins welcome';

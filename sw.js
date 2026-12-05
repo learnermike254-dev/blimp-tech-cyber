@@ -6,13 +6,22 @@
    Only registered on http(s); does nothing on file://. */
 'use strict';
 
-var VERSION = 'blimp-offline-v2';
-var PRECACHE = ['offline.html', 'dino.js', 'styles.css'];
+var VERSION = 'blimp-offline-v3';
+// Canonical URLs (no .html) — Vercel cleanUrls redirects /offline.html -> /offline,
+// and a redirect during precache can leave the fallback uncacheable.
+var PRECACHE = ['/offline', '/dino.js', '/styles.css'];
+var OFFLINE_PAGE = '/offline';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(VERSION)
-      .then(function (cache) { return cache.addAll(PRECACHE); })
+      // '/offline' is the canonical URL on Vercel (cleanUrls); 'offline.html'
+      // covers plain static hosts (python -m http.server, file servers, etc.)
+      .then(function (cache) {
+        return cache.addAll(PRECACHE).catch(function () {
+          return cache.addAll(['offline.html', '/dino.js', '/styles.css']);
+        });
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -39,9 +48,9 @@ self.addEventListener('fetch', function (event) {
       // no-store: a cached copy must not mask a real outage
       fetch(req.url, { cache: 'no-store', credentials: 'same-origin', redirect: 'follow' }).then(function (res) {
         if (res && res.ok) { return res; }
-        return caches.match('offline.html');
+        return offlinePage();
       }).catch(function () {
-        return caches.match('offline.html');
+        return offlinePage();
       })
     );
     return;
@@ -55,9 +64,15 @@ self.addEventListener('fetch', function (event) {
         caches.open(VERSION).then(function (c) { c.put(req, copy); });
         return res;
       }
-      return caches.match(req).then(function (hit) { return hit || caches.match('offline.html'); });
+      return caches.match(req).then(function (hit) { return hit || offlinePage(); });
     }).catch(function () {
-      return caches.match(req).then(function (hit) { return hit || caches.match('offline.html'); });
+      return caches.match(req).then(function (hit) { return hit || offlinePage(); });
     })
   );
 });
+
+function offlinePage() {
+  return caches.match(OFFLINE_PAGE).then(function (hit) {
+    return hit || caches.match('offline.html');
+  });
+}
