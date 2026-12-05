@@ -416,6 +416,10 @@ button { cursor: pointer; }
 .fineprint { margin-top: var(--space-4); text-align: center; color: var(--muted); }
 
 
+/* While live sheet prices load, hold the lists invisible (space preserved, no CLS) */
+#pricing.prices-loading .price-list { visibility: hidden; }
+#pricing.prices-loading .price-card__note { visibility: hidden; }
+
 /* 13. TESTIMONIALS ======================================================== */
 .grid--reviews { grid-template-columns: 1fr; }
 @media (min-width: 56em) { .grid--reviews { grid-template-columns: repeat(3, 1fr); } }

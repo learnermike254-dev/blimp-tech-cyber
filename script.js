@@ -524,7 +524,17 @@
     var url = CONFIG.pricesCsvUrl;
     if (!url || !window.fetch) { return; }
 
-    window.fetch(url, { cache: 'no-store' }).then(function (r) {
+    // Hide the price lists until live data arrives (or we fall back). visibility
+    // keeps the layout space, so there's no flash of fallback prices and no CLS.
+    var pricingSection = $('#pricing');
+    if (pricingSection) { pricingSection.classList.add('prices-loading'); }
+    function revealPrices() { if (pricingSection) { pricingSection.classList.remove('prices-loading'); } }
+
+    // Don't leave prices hidden forever if the sheet hangs
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 8000) : null;
+
+    window.fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
       if (!r.ok) { throw new Error('HTTP ' + r.status); }
       return r.text();
     }).then(function (text) {
@@ -583,7 +593,12 @@
         li.appendChild(strong);
         list.appendChild(li);
       });
-    }).catch(function () { /* keep the prices hardcoded in index.html */ });
+      if (timer) { window.clearTimeout(timer); }
+      revealPrices();
+    }).catch(function () {
+      if (timer) { window.clearTimeout(timer); }
+      revealPrices(); // keep the prices hardcoded in index.html
+    });
   }
 
   /* 9. SMALL EXTRAS ======================================================= */
