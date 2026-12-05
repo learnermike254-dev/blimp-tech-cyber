@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- EDIT: page title & description (SEO) -->
+  <title>Blimp Technologies | Cyber Café &amp; Digital Services in Utawala, Nairobi</title>
+  <meta name="description" content="Blimp Technologies in Mihango, Utawala, Nairobi: online applications, KRA, eCitizen, CV writing, printing, typing, business registration and bookings. We handle the paperwork so you don't queue." />
+  <meta name="theme-color" content="#0a1a3a" />
+
+  <!-- EDIT: replace with your real website address once you have one -->
+  <link rel="canonical" href="https://www.example.com/" />
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Blimp Technologies" />
+  <meta property="og:title" content="Blimp Technologies | We handle the paperwork so you don't queue" />
+  <meta property="og:description" content="Online applications, CVs, printing, typing, business registration and bookings in Utawala, Nairobi. Walk in, call or WhatsApp." />
+  <meta property="og:url" content="https://www.example.com/" />
+  <meta property="og:locale" content="en_KE" />
+  <!-- OPTIONAL: add <meta property="og:image" content="https://www.example.com/og-image.jpg" /> after you upload a 1200x630 image -->
+
+  <!-- Favicon: inline SVG so no extra file is needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%230b6bc2'/%3E%3Cellipse cx='22' cy='21' rx='16' ry='6.5' fill='%23fff'/%3E%3Cpath d='M36 18l6-4v5zM36 24l6 4v-5z' fill='%23fff'/%3E%3Crect x='19' y='29' width='8' height='5' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured data for Google. EDIT: phone, address, url, hours if they change -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Blimp Technologies",
+    "description": "Cyber café and digital services centre offering secretarial, government portal, non-government application and booking and branding services.",
+    "url": "https://www.example.com/",
+    "telephone": "+254769282033",
+    "email": "blimptechcyber@gmail.com",
+    "priceRange": "KES 5 - KES 5000",
+    "areaServed": "Utawala, Nairobi, Kenya",
+    "geo": { "@type": "GeoCoordinates", "latitude": -1.2734375, "longitude": 36.9453125 },
+    "hasMap": "https://www.google.com/maps/place/Blimp+Technologies/@-1.2734375,36.9427376,17z/data=!3m1!4b1!4m6!3m5!1s0x182f155c9d969a11:0xb5dd51f525309324!8m2!3d-1.2734375!4d36.9453125!16s%2Fg%2F11rcss5hwh",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Mihango, Utawala",
+      "addressLocality": "Nairobi",
+      "addressCountry": "KE"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "19:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services",
+      "itemListElement": [
+        {
+          "@type": "OfferCatalog",
+          "name": "Secretarial Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Typing and document formatting" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CV writing and redesign" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Printing, photocopying, scanning, lamination and binding" } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Government Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online portal applications and renewals" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tax registration and returns assistance" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Passport, ID, driving licence and police clearance application support" } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Non-Government Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Job and scholarship applications" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "University and college application submissions" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business registration assistance" } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Bookings and Brand Recognition",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Travel, hotel and event ticket bookings" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Logo, business card and flyer design" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Small-business starter branding package" } }
+          ]
+        }
+      ]
+    }
+  }
+  </script>
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- ============ SVG ICON SPRITE (inline, no external icons) ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <!-- Brand logo (blue circle + white blimp) -->
+    <symbol id="i-logo" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#0b6bc2" />
+      <ellipse cx="22" cy="21" rx="16" ry="6.5" fill="#fff" />
+      <ellipse cx="22" cy="21" rx="14" ry="4.6" fill="none" stroke="#0b6bc2" stroke-width=".8" />
+      <path d="M36 18l6-4v5zM36 24l6 4v-5z" fill="#fff" />
+      <path d="M20 27l-.6 2M25 27l.6 2" stroke="#fff" stroke-width="1" fill="none" />
+      <rect x="18.5" y="29" width="9" height="5.5" rx=".8" fill="#fff" />
+      <rect x="20" y="30.6" width="2" height="2" fill="#0b6bc2" /><rect x="22.6" y="30.6" width="2" height="2" fill="#0b6bc2" /><rect x="25.2" y="30.6" width="1.4" height="2" fill="#0b6bc2" />
+    </symbol>
+    <!-- Line icons -->
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M9.5 13h6 M9.5 17h6" /></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6 M5 10v8 M9.5 10v8 M14.5 10v8 M19 10v8 M3 20h18" /></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 8h18v12H3z M9 8V5h6v3 M3 13h18" /></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z M14 7v2 M14 11v2 M14 15v2" /></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M8 12l3 3 5-6" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11V8a6 6 0 0 1 12 0v3 M5 11h14v10H5z M12 15v2" /></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3z M3 7V6a2 2 0 0 1 2-2h12 M17 14h2" /></symbol>
+    <symbol id="i-userok" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1 M16 11l2 2 4-4" /></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" /></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.3-2-1-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1-2z" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6.5l9 7 9-7" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18" /></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5 M5 12l7-7 7 7" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z" /></symbol>
+    <symbol id="i-directions" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z M8 13v-2a2 2 0 0 1 2-2h5 M13 6.5L16 9l-3 2.5" /></symbol>
+    <!-- Filled icons -->
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.2 5.8a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z" /></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16.5 2h-3.2v13.2a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.2a6 6 0 1 0 5.2 5.9V8.6a7 7 0 0 0 4 1.3V6.7a4 4 0 0 1-4-4.7z" /></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== 1. HEADER ===================== -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top">
+        <svg class="logo-mark" width="40" height="40" aria-hidden="true"><use href="#i-logo" /></svg>
+        <span class="brand__text">
+          <!-- EDIT: business name (also in <title>, JSON-LD, footer) -->
+          <span class="brand__name">BLIMP</span>
+          <span class="brand__sub">TECHNOLOGIES</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list" role="list">
+          <li><a class="nav__link" href="#services">Services</a></li>
+          <li><a class="nav__link" href="#why">Why us</a></li>
+          <li><a class="nav__link" href="#how">How it works</a></li>
+          <li><a class="nav__link" href="#pricing">Pricing</a></li>
+          <li><a class="nav__link" href="#reviews">Reviews</a></li>
+          <li><a class="nav__link" href="#faq">FAQ</a></li>
+          <li class="nav__cta"><a class="btn btn--primary" href="#contact">Book Now</a></li>
+        </ul>
+        <p class="nav__contact">
+          Prefer to talk? <a href="tel:+254769282033">Call 0769 282 033</a>
+        </p>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun" /></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <svg class="icon icon--open" aria-hidden="true"><use href="#i-menu" /></svg>
+          <svg class="icon icon--close" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== 2. HERO ===================== -->
+    <section class="hero on-dark" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__badge"><span class="dot" aria-hidden="true"></span> Cyber café &amp; digital services · Utawala, Nairobi</p>
+          <h1 id="hero-title">Skip the queue. <span class="hl">We handle the paperwork.</span></h1>
+          <p class="hero__sub">From KRA and eCitizen to CVs, printing and bookings, our friendly team does your online applications fast, accurately and privately.</p>
+
+          <div class="hero__ctas">
+            <a class="btn btn--primary btn--lg" href="#contact">Book a Service
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+            <!-- EDIT: phone number + WhatsApp number (international format, no + or spaces) -->
+            <a data-whatsapp data-whatsapp-text="Hello Blimp Technologies, I need help with..." class="btn btn--ghost btn--lg" href="https://wa.me/254769282033?text=Hello%20Blimp%20Technologies%2C%20I%20need%20help%20with..." target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg> Call / WhatsApp</a>
+          </div>
+          <p class="hero__phone">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+            <!-- EDIT: phone number -->
+            <a href="tel:+254769282033">0769 282 033</a>
+            <span class="muted-dot" aria-hidden="true">·</span> tap to call
+          </p>
+
+          <ul class="trust" role="list" aria-label="Why visitors trust us">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>
+              <!-- EDIT: opening hours (script.js CONFIG also uses these for the live "Open now" label) -->
+              <span data-open-status>Open Mon–Sat · 8am–7pm</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-userok" /></svg> Walk-ins welcome</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg> Your documents stay private</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-wallet" /></svg> M-Pesa &amp; cash accepted</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="cloud cloud--a" aria-hidden="true"></div>
+          <div class="cloud cloud--b" aria-hidden="true"></div>
+
+          <svg class="blimp" viewBox="0 0 640 380" role="img" aria-labelledby="blimp-title">
+            <title id="blimp-title">Illustration of a glowing Blimp Technologies airship floating over a city</title>
+            <defs>
+              <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a5bd7" /><stop offset=".55" stop-color="#12307a" /><stop offset="1" stop-color="#071229" />
+              </linearGradient>
+              <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#38bdf8" /><stop offset="1" stop-color="#fbbf24" />
+              </linearGradient>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="5" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="320" cy="190" rx="310" ry="135" fill="#38bdf8" opacity=".12" filter="url(#glow)" />
+            <!-- tail fins -->
+            <path d="M520 150 L598 94 L606 170 Z" fill="#0d2a6e" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" />
+            <path d="M520 230 L598 286 L606 210 Z" fill="#0d2a6e" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" />
+            <!-- hull -->
+            <ellipse cx="310" cy="190" rx="285" ry="115" fill="url(#hull)" stroke="url(#neon)" stroke-width="3" filter="url(#glow)" />
+            <path d="M80 128 Q310 36 540 128" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" />
+            <!-- ribs -->
+            <g fill="none" stroke="#7dd3fc" stroke-opacity=".32" stroke-width="1.5">
+              <ellipse cx="130" cy="190" rx="16" ry="89" />
+              <ellipse cx="220" cy="190" rx="22" ry="109" />
+              <ellipse cx="400" cy="190" rx="22" ry="109" />
+              <ellipse cx="490" cy="190" rx="16" ry="89" />
+            </g>
+            <!-- neon banner -->
+            <rect x="170" y="148" width="300" height="84" rx="10" fill="#071229" fill-opacity=".86" stroke="url(#neon)" stroke-width="2" />
+            <text x="320" y="190" text-anchor="middle" font-size="35" font-weight="800" letter-spacing="2" fill="#e0f7ff" filter="url(#glow)" font-family="inherit">BLIMP TECH</text>
+            <text x="320" y="216" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="4.5" fill="#fbbf24" font-family="inherit">DIGITAL SERVICES</text>
+            <path d="M172 205 H148 l-10 10 H108 M468 205 H492 l10 10 H522" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="108" cy="215" r="3.5" fill="#38bdf8" /><circle cx="522" cy="215" r="3.5" fill="#38bdf8" />
+            <!-- window lights -->
+            <g fill="#fbbf24" opacity=".9">
+              <circle cx="160" cy="250" r="4" /><circle cx="200" cy="262" r="4" /><circle cx="240" cy="270" r="4" />
+              <circle cx="380" cy="270" r="4" /><circle cx="420" cy="262" r="4" /><circle cx="460" cy="250" r="4" />
+            </g>
+            <!-- gondola -->
+            <path d="M262 302 L252 306 M358 302 L368 306" stroke="#38bdf8" stroke-width="2" />
+            <path d="M250 302 H370 L360 332 H260 Z" fill="#0b1c44" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" />
+            <g fill="#fbbf24"><rect x="272" y="312" width="22" height="10" rx="2" /><rect x="299" y="312" width="22" height="10" rx="2" /><rect x="326" y="312" width="22" height="10" rx="2" /></g>
+            <!-- engine pod -->
+            <ellipse cx="470" cy="296" rx="26" ry="11" fill="#0b1c44" stroke="#38bdf8" stroke-width="2" />
+            <ellipse cx="498" cy="296" rx="3" ry="15" fill="#38bdf8" opacity=".6" />
+            <circle cx="32" cy="190" r="5" fill="#f87171" filter="url(#glow)" />
+          </svg>
+
+          <!-- Illustrative request chips -->
+          <div class="hero__chip hero__chip--a" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> KRA return filed</div>
+          <div class="hero__chip hero__chip--b" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> CV ready in 1 hour</div>
+          <div class="hero__chip hero__chip--c" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> eCitizen application sent</div>
+        </div>
+      </div>
+
+      <!-- decorative skyline -->
+      <svg class="hero__skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="win" width="12" height="14" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="3" height="4" fill="#fbbf24" /></pattern>
+        </defs>
+        <path id="sky" d="M0 120V84H30V64H62V90H96V48H138V76H170V58H204V94H240V40H280V72H312V56H350V88H388V50H426V80H460V62H500V92H540V44H580V74H616V60H656V90H700V52H742V82H780V66H820V96H860V46H900V78H940V58H980V88H1020V54H1060V84H1100V64H1140V92H1180V50H1220V80H1260V60H1300V90H1340V70H1380V94H1440V120Z" fill="#050d1f" />
+        <path d="M0 120V84H30V64H62V90H96V48H138V76H170V58H204V94H240V40H280V72H312V56H350V88H388V50H426V80H460V62H500V92H540V44H580V74H616V60H656V90H700V52H742V82H780V66H820V96H860V46H900V78H940V58H980V88H1020V54H1060V84H1100V64H1140V92H1180V50H1220V80H1260V60H1300V90H1340V70H1380V94H1440V120Z" fill="url(#win)" opacity=".35" />
+      </svg>
+    </section>
+
+    <!-- ===================== 3. SERVICES ===================== -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">What we do</p>
+          <h2 id="services-title">Four service desks. One friendly place.</h2>
+          <p class="lead">Whatever the form, portal or print job, tell us what you need and we will do it for you, or sit with you while you do it.</p>
+        </header>
+
+        <div class="grid grid--services">
+          <!-- Card A -->
+          <article class="card service" style="--accent: var(--blue-600)" data-reveal>
+            <div class="service__icon"><svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg></div>
+            <h3>Secretarial Services</h3>
+            <p class="service__blurb">Clean, professional documents without the stress.</p>
+            <ul class="ticks" role="list">
+              <li>Typing &amp; document formatting</li>
+              <li>CV / résumé writing &amp; redesign</li>
+              <li>Printing (black &amp; white and colour)</li>
+              <li>Photocopying &amp; scanning</li>
+              <li>Lamination &amp; binding</li>
+              <li>Email setup &amp; sending</li>
+              <li>Document conversion (PDF / Word / Excel)</li>
+            </ul>
+            <a class="service__link" href="#contact" data-service="Secretarial Services">Book this service
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </article>
+
+          <!-- Card B -->
+          <article class="card service" style="--accent: var(--amber-600)" data-reveal>
+            <div class="service__icon"><svg class="icon" aria-hidden="true"><use href="#i-landmark" /></svg></div>
+            <h3>Government Services</h3>
+            <p class="service__blurb">Portals made simple: eCitizen, KRA iTax, NTSA, HELB, SHA and more.</p>
+            <ul class="ticks" role="list">
+              <li>Online portal applications &amp; renewals</li>
+              <li>Tax registration &amp; returns assistance</li>
+              <li>Driving licence &amp; vehicle-related applications</li>
+              <li>ID &amp; birth certificate application assistance</li>
+              <li>Passport application support</li>
+              <li>Student loan &amp; scholarship portal applications</li>
+              <li>Police clearance application</li>
+              <li>National health insurance (SHA) registration</li>
+            </ul>
+            <a class="service__link" href="#contact" data-service="Government Services">Book this service
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </article>
+
+          <!-- Card C -->
+          <article class="card service" style="--accent: #0f8a6d" data-reveal>
+            <div class="service__icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg></div>
+            <h3>Non-Government Services</h3>
+            <p class="service__blurb">Jobs, studies and business: submitted correctly the first time.</p>
+            <ul class="ticks" role="list">
+              <li>Job applications &amp; cover letters</li>
+              <li>Online course &amp; exam registration</li>
+              <li>University / college application submissions</li>
+              <li>Scholarship applications</li>
+              <li>Business registration assistance</li>
+              <li>Email &amp; social media account setup</li>
+              <li>Online form filling</li>
+              <li>Ticket &amp; travel bookings</li>
+            </ul>
+            <a class="service__link" href="#contact" data-service="Non-Government Services">Book this service
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </article>
+
+          <!-- Card D -->
+          <article class="card service" style="--accent: #7c3aed" data-reveal>
+            <div class="service__icon"><svg class="icon" aria-hidden="true"><use href="#i-ticket" /></svg></div>
+            <h3>Bookings &amp; Brand Recognition</h3>
+            <p class="service__blurb">Get where you're going, and get your business noticed.</p>
+            <ul class="ticks" role="list">
+              <li>Travel &amp; hotel bookings</li>
+              <li>Event &amp; transport ticket booking</li>
+              <li>Business card &amp; flyer design</li>
+              <li>Logo &amp; brand starter kits</li>
+              <li>Social media page setup</li>
+              <li>Small-business starter branding package</li>
+            </ul>
+            <a class="service__link" href="#contact" data-service="Bookings & Brand Recognition">Book this service
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. WHY CHOOSE US ===================== -->
+    <section class="section section--alt" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Why Blimp</p>
+          <h2 id="why-title">Why people come back (and bring a friend)</h2>
+          <p class="lead">We are a neighbourhood service that treats your paperwork like it's our own.</p>
+        </header>
+
+        <div class="grid grid--why">
+          <article class="card why" data-reveal>
+            <div class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg></div>
+            <h3>Fast turnaround</h3>
+            <p>Most CVs, printing and standard applications are done while you wait, often in under an hour.</p>
+          </article>
+          <article class="card why" data-reveal>
+            <div class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-target" /></svg></div>
+            <h3>Accurate the first time</h3>
+            <p>We double-check names, ID numbers and attachments before submitting, so you avoid rejections and repeat trips.</p>
+          </article>
+          <article class="card why" data-reveal>
+            <div class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></div>
+            <h3>Confidential</h3>
+            <p>Your ID, passwords and documents are used only for your request and never shared.</p>
+          </article>
+          <article class="card why" data-reveal>
+            <div class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet" /></svg></div>
+            <h3>Honest, affordable prices</h3>
+            <p>Clear service fees quoted upfront. Government fees are passed on at cost, with no surprises.</p>
+          </article>
+          <article class="card why" data-reveal>
+            <div class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-userok" /></svg></div>
+            <h3>No more queues</h3>
+            <p>Skip the long lines and cyber-café guesswork. Send your request by WhatsApp and we'll start right away.</p>
+          </article>
+          <article class="card why" data-reveal>
+            <div class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg></div>
+            <h3>We do it for you</h3>
+            <p>Not techy? No problem. We'll explain every step in plain language, or just handle it end to end.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. HOW IT WORKS ===================== -->
+    <section class="section section--dark on-dark" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">From "I need help" to "Done" in four steps</h2>
+        </header>
+
+        <ol class="steps" role="list">
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>Send us your request</h3>
+            <p>Walk in, call, WhatsApp or use the booking form below. Tell us what you need.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>We confirm price &amp; time</h3>
+            <p>You get a clear quote and a pickup time, plus a list of any documents to bring.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>Pay</h3>
+            <p>Pay by M-Pesa or cash once you're happy with the plan. No hidden extras.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">4</span>
+            <h3>Collect or receive</h3>
+            <p>Pick up your printouts, or get your confirmations and files by email or WhatsApp.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 6. PRICING ===================== -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Simple "from" prices, no surprises</h2>
+          <p class="lead">Prices in Kenya shillings (KES). Final quote depends on length and complexity; we always confirm before we start.</p>
+        </header>
+
+        <!--
+          EDIT ALL PRICES BELOW: each price is inside <strong class="price">.
+          Change the text, e.g. "KES 10". Add rows by copying one <li>.
+          NOTE: these are the FALLBACK prices. When CONFIG.pricesCsvUrl is set in
+          script.js, the live prices come from your published Google Sheet and
+          these rows are replaced automatically (see README > Editable prices).
+        -->
+        <div class="grid grid--pricing">
+          <article class="card price-card" data-reveal>
+            <h3>Printing &amp; copies</h3>
+            <ul class="price-list" role="list">
+              <li><span>Black &amp; white print (A4, per page)</span><strong class="price">from KES 10</strong></li>
+              <li><span>Colour print (A4, per page)</span><strong class="price">from KES 30</strong></li>
+              <li><span>Photocopy (A4, per page)</span><strong class="price">from KES 5</strong></li>
+              <li><span>Scan to PDF / email (per page)</span><strong class="price">from KES 20</strong></li>
+              <li><span>Lamination (A4, per sheet)</span><strong class="price">from KES 50</strong></li>
+              <li><span>Spiral binding (up to 100 pages)</span><strong class="price">from KES 150</strong></li>
+            </ul>
+          </article>
+
+          <article class="card price-card" data-reveal>
+            <h3>Typing &amp; CVs</h3>
+            <ul class="price-list" role="list">
+              <li><span>Typing &amp; formatting (per page)</span><strong class="price">from KES 80</strong></li>
+              <li><span>New CV writing</span><strong class="price">from KES 500</strong></li>
+              <li><span>CV redesign / update</span><strong class="price">from KES 300</strong></li>
+              <li><span>Cover letter</span><strong class="price">from KES 300</strong></li>
+              <li><span>PDF / Word / Excel conversion</span><strong class="price">from KES 50</strong></li>
+              <li><span>Email setup &amp; sending</span><strong class="price">from KES 100</strong></li>
+            </ul>
+          </article>
+
+          <article class="card price-card price-card--featured" data-reveal>
+            <span class="price-card__tag">Most requested</span>
+            <h3>Applications &amp; bookings</h3>
+            <ul class="price-list" role="list">
+              <li><span>Government portal application / renewal</span><strong class="price">from KES 300</strong></li>
+              <li><span>KRA PIN / tax return assistance</span><strong class="price">from KES 300</strong></li>
+              <li><span>HELB / scholarship application</span><strong class="price">from KES 400</strong></li>
+              <li><span>University / college application</span><strong class="price">from KES 500</strong></li>
+              <li><span>Travel or hotel booking</span><strong class="price">from KES 300</strong></li>
+              <li><span>Business registration assistance</span><strong class="price">from KES 2,500</strong></li>
+            </ul>
+            <p class="price-card__note">Service fee only. Government and agency fees are paid separately at cost.</p>
+          </article>
+
+          <article class="card price-card" data-reveal>
+            <h3>Design &amp; branding</h3>
+            <ul class="price-list" role="list">
+              <li><span>Business card design</span><strong class="price">from KES 800</strong></li>
+              <li><span>Flyer / poster design</span><strong class="price">from KES 600</strong></li>
+              <li><span>Logo &amp; brand starter kit</span><strong class="price">from KES 2,500</strong></li>
+              <li><span>Social media page setup</span><strong class="price">from KES 1,000</strong></li>
+              <li><span>Small-business starter branding package</span><strong class="price">from KES 4,500</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="fineprint" data-reveal>Sample prices shown. Not sure what your job will cost? <a href="#contact">Ask us for a free quote</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 7. TESTIMONIALS ===================== -->
+    <section class="section section--alt" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Kind words</p>
+          <h2 id="reviews-title">Neighbours who skipped the queue</h2>
+        </header>
+
+        <!-- EDIT: these are SAMPLE testimonials. Replace with real customer quotes (with their permission). -->
+        <div class="grid grid--reviews">
+          <figure class="card review" data-reveal>
+            <div class="stars" role="img" aria-label="5 out of 5 stars">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg>
+            </div>
+            <blockquote><p>I had no idea how to start my HELB application. They did it with me in twenty minutes and I left with the confirmation on my phone.</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">F</span><span><strong>Faith</strong><br />University student</span></figcaption>
+          </figure>
+          <figure class="card review" data-reveal>
+            <div class="stars" role="img" aria-label="5 out of 5 stars">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg>
+            </div>
+            <blockquote><p>My CV was three messy pages. They turned it into one clean page and I got two interview calls the following week.</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">B</span><span><strong>Brian</strong><br />Job seeker</span></figcaption>
+          </figure>
+          <figure class="card review" data-reveal>
+            <div class="stars" role="img" aria-label="5 out of 5 stars">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star" /></svg>
+            </div>
+            <blockquote><p>They helped register my business and designed my cards and flyers. One stop, fair prices, no running around town.</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">G</span><span><strong>Grace</strong><br />Shop owner</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. FAQ ===================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Good to know before you visit</h2>
+        </header>
+
+        <div class="faq" data-reveal>
+          <details class="faq__item">
+            <summary>Do I need to book, or can I just walk in?</summary>
+            <div class="faq__body"><p>Walk-ins are always welcome during opening hours. Booking simply helps us prepare, so your job is ready faster and you wait less. You can book through the form below, by call or by WhatsApp.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>How much will it cost, and are government fees included?</summary>
+            <div class="faq__body"><p>Our service fee is quoted upfront (see the pricing section). Fees charged by agencies such as KRA, NTSA or eCitizen are separate and paid at cost, and we'll tell you the exact amount before we start.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Is my personal information safe with you?</summary>
+            <!-- EDIT: only keep the "delete files" promise if you really do it -->
+            <div class="faq__body"><p>Yes. We only use your documents and login details for the task you asked for, we never share them, and we delete your files from our computers after delivery unless you ask us to keep them.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>How long do applications take, and do you guarantee approval?</summary>
+            <div class="faq__body"><p>Preparing and submitting most applications takes between 20 minutes and a few hours, depending on the portal. Approval and processing time are decided by the agency, so we can't guarantee outcomes, but we make sure everything is complete and correct before submitting.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>What should I bring with me?</summary>
+            <div class="faq__body"><p>Usually your national ID or passport, your KRA PIN if you have one, a passport photo for some applications, and the phone number linked to your accounts. Many portals send a one-time code to your phone, so keep it with you. Tell us your task and we'll send you the exact checklist.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Can you help me remotely on WhatsApp or email?</summary>
+            <div class="faq__body"><p>Yes. For many jobs, such as CVs, typing, form filling and bookings, you can send your documents by WhatsApp or email and receive the finished work the same way, without leaving home.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>How can I pay?</summary>
+            <!-- EDIT: payment methods -->
+            <div class="faq__body"><p>We accept M-Pesa and cash. For bigger jobs we may ask for a small deposit first, which we always confirm in writing on WhatsApp.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9. BOOKING / CONTACT ===================== -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__info" data-reveal>
+          <p class="eyebrow">Book a service</p>
+          <h2 id="contact-title">Tell us what you need. We'll take it from here.</h2>
+          <p class="lead">Fill in the short form and your request opens in WhatsApp (or email), ready to send. Prefer to talk? Call or visit us.</p>
+
+          <ul class="contact__list" role="list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+              <span><strong>Call</strong><br /><!-- EDIT: phone --><a href="tel:+254769282033">0769 282 033</a></span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              <span><strong>WhatsApp</strong><br /><!-- EDIT: WhatsApp link (international number, no +) --><a data-whatsapp href="https://wa.me/254769282033" target="_blank" rel="noopener">Chat on WhatsApp</a></span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+              <span><strong>Email</strong><br /><!-- EDIT: email --><a href="mailto:blimptechcyber@gmail.com">blimptechcyber@gmail.com</a></span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
+              <div><strong>Visit</strong><br /><!-- EDIT: address --><address>Mihango, Utawala, Nairobi, Kenya</address>
+                <a href="https://www.google.com/maps/place/Blimp+Technologies/@-1.2734375,36.9427376,17z/data=!3m1!4b1!4m6!3m5!1s0x182f155c9d969a11:0xb5dd51f525309324!8m2!3d-1.2734375!4d36.9453125!16s%2Fg%2F11rcss5hwh?entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Get directions</a></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>
+              <span><strong>Hours</strong><br /><!-- EDIT: hours -->Mon–Sat: 8am – 7pm<br />Sunday: closed</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact__form card" data-reveal>
+          <form id="booking-form" novalidate aria-labelledby="form-title">
+            <h3 id="form-title">Booking request</h3>
+            <div id="form-summary" class="form-alert" role="alert" tabindex="-1"></div>
+
+            <div class="field">
+              <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-error" maxlength="80" placeholder="e.g. Faith Wanjiku" />
+              <p class="field__error" id="name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby="phone-hint phone-error" placeholder="0712 345 678" />
+              <p class="field__hint" id="phone-hint">Kenyan mobile number, e.g. 0712 345 678 or +254 712 345 678</p>
+              <p class="field__error" id="phone-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="service">Service category <span class="req" aria-hidden="true">*</span></label>
+              <select id="service" name="service" required aria-required="true" aria-describedby="service-error">
+                <option value="">Choose a category…</option>
+                <option value="Secretarial Services">Secretarial Services</option>
+                <option value="Government Services">Government Services</option>
+                <option value="Non-Government Services">Non-Government Services</option>
+                <option value="Bookings &amp; Brand Recognition">Bookings &amp; Brand Recognition</option>
+                <option value="Not sure, please advise">Not sure, please advise</option>
+              </select>
+              <p class="field__error" id="service-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="date">Preferred date</label>
+                <input id="date" name="date" type="date" aria-describedby="date-hint date-error" />
+                <p class="field__hint" id="date-hint">Optional. We're open Mon–Sat.</p>
+                <p class="field__error" id="date-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="time">Preferred time</label>
+                <select id="time" name="time" aria-describedby="time-hint">
+                  <option value="">Any time</option>
+                  <option>8:00 am</option><option>9:00 am</option><option>10:00 am</option><option>11:00 am</option>
+                  <option>12:00 pm</option><option>1:00 pm</option><option>2:00 pm</option><option>3:00 pm</option>
+                  <option>4:00 pm</option><option>5:00 pm</option><option>6:00 pm</option>
+                </select>
+                <p class="field__hint" id="time-hint">Optional.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">What do you need help with?</label>
+              <textarea id="message" name="message" rows="4" maxlength="600" aria-describedby="message-hint" placeholder="e.g. I need to renew my KRA PIN and print 10 copies of my CV."></textarea>
+              <p class="field__hint" id="message-hint">Please don't type passwords or ID numbers here. We'll ask for what's needed in person or privately. Your request is also saved securely so we can follow up.</p>
+            </div>
+
+            <!-- Spam trap: hidden from people, bots fill it in. Do not remove. -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- Cloudflare Turnstile spam check. Stays hidden until a site key is set in script.js (CONFIG.turnstileSiteKey) -->
+            <div class="field" id="turnstile-box" tabindex="-1" hidden>
+              <div id="turnstile-widget"></div>
+              <p class="field__error" id="turnstile-error" aria-live="polite"></p>
+            </div>
+
+            <!-- EDIT: the WhatsApp number and email used by these buttons are set in script.js (CONFIG at the top) -->
+            <div class="form__actions">
+              <button class="btn btn--primary btn--lg" type="submit" data-channel="whatsapp">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg> Send via WhatsApp</button>
+              <button class="btn btn--outline btn--lg" type="submit" data-channel="email">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg> Send by email</button>
+            </div>
+          </form>
+
+          <div id="form-success" class="success" role="status" tabindex="-1" hidden>
+            <div class="success__icon"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></div>
+            <h3>Thank you, <span data-success-name>friend</span>!</h3>
+            <p data-success-text>Your request is ready. Press <strong>Send</strong> in the window that just opened and our team will contact you shortly to confirm the price and time.</p>
+            <p class="success__fallback">Nothing opened? <a href="#" data-retry-link target="_blank" rel="noopener">Open it again</a>.</p>
+            <button class="btn btn--outline" type="button" data-new-request>Make another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 10. FOOTER ===================== -->
+  <footer class="site-footer on-dark">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#top">
+          <svg class="logo-mark" width="44" height="44" aria-hidden="true"><use href="#i-logo" /></svg>
+          <span class="brand__text"><span class="brand__name">BLIMP</span><span class="brand__sub">TECHNOLOGIES</span></span>
+        </a>
+        <p>We handle the paperwork so you don't queue. Cyber café and digital services for students, job seekers, small businesses and everyday citizens.</p>
+        <!-- EDIT: social links -->
+        <ul class="social" role="list" aria-label="Social media">
+          <li><a href="https://www.instagram.com/mik3_dev_addict/" target="_blank" rel="noopener" aria-label="Blimp Technologies on Instagram (@mik3_dev_addict)"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-instagram" /></svg></a></li>
+          <li><a data-whatsapp href="https://wa.me/254769282033" target="_blank" rel="noopener" aria-label="Chat with Blimp Technologies on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a></li>
+          <li><a href="https://www.tiktok.com/@blimp_tech_cyber" target="_blank" rel="noopener" aria-label="Blimp Technologies on TikTok (@blimp_tech_cyber)"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-tiktok" /></svg></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Visit us</h2>
+        <address>Mihango, Utawala<br />Nairobi, Kenya</address>
+        <p><a href="https://www.google.com/maps/place/Blimp+Technologies/@-1.2734375,36.9427376,17z/data=!3m1!4b1!4m6!3m5!1s0x182f155c9d969a11:0xb5dd51f525309324!8m2!3d-1.2734375!4d36.9453125!16s%2Fg%2F11rcss5hwh?entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Get directions</a></p>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Opening hours</h2>
+        <ul class="plain" role="list">
+          <li>Monday – Saturday: 8am – 7pm</li>
+          <li>Sunday: closed</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Get in touch</h2>
+        <ul class="plain" role="list">
+          <li><a href="tel:+254769282033">0769 282 033</a></li>
+          <li><a href="mailto:blimptechcyber@gmail.com">blimptechcyber@gmail.com</a></li>
+          <li><a data-whatsapp href="https://wa.me/254769282033" target="_blank" rel="noopener">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> Blimp Technologies. All rights reserved.</p>
+      <p>Built with <span class="heart" aria-label="love">♥</span> in Nairobi</p>
+    </div>
+  </footer>
+
+  <!-- Mobile quick-action bar -->
+  <nav class="quickbar" aria-label="Quick contact">
+    <a href="tel:+254769282033"><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg> Call</a>
+    <a data-whatsapp data-whatsapp-text="Hello Blimp Technologies, I need help with..." href="https://wa.me/254769282033?text=Hello%20Blimp%20Technologies%2C%20I%20need%20help%20with..." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg> WhatsApp</a>
+    <a class="quickbar__book" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-ticket" /></svg> Book</a>
+  </nav>
+
+  <button class="to-top" type="button" data-back-to-top aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+  </button>
+</body>
+</html>
